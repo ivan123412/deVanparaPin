@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Final</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-style: italic;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+      }
+
+      #text-area {
+        max-width: 600px;
+        width: 100%;
+        text-align: left;
+      }
+
+      h1 {
+        margin-top: 40px;
+        font-weight: bold;
+        font-style: italic;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      p {
+        margin-top: 14px;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 15px;
+          font-size: 1rem;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+          margin-top: 20px;
+        }
+      }
+
+      #tap-to-play {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        font-style: italic;
+        z-index: 9999;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div id="tap-to-play">Capitulo final</div>
+
+    <div id="text-area">
+
+      <h1>Final</h1>
+
+      <p>Hola mi amor, cuanto extraño llamarte asi mi vida, con lagrimas en los ojos te escribo esto desde lo mas profundo de mi corazon, mi plan original era invitarte a cenar al corzo en cuanto volviera de aca, en cuanto se rompiera la maldita distancia por lo menos un mes, me encanto jugar contigo mientras esperabamos comida, me encanto</p>
+
+      <p>Con todo lo que ah pasado este tiempo, se que estas un poco desgastada mentalmente, lo se mi amor, igual yo, eso de no saber que va a pasar con mi amor, es algo que rodea mi cabeza cada minuto...</p>
+
+      <p>No te juzgo, ni culpo por lo que esta pasando, obviamente tienes tus razones para irte, lo entiendo perfectamente...</p>
+
+      <p>Me duele todo, porque siento que te vas de mi vida para siempre, al final creo que volviste a donde fuiste feliz...</p>
+
+      <p>Yo tambien llore por la relacion Pin, demasiado, y se que piensas que estas haciendo super bien en alejarte de esta carcel de apego, yo tambien llore diciendo, nose porque paso eso, pero en el futuro no volvera a pasar y seremos felices, siempre pense asi, y me duele que te vayas cuando lo ultimo que quise fue herirte, no digo que una relacion sea una carcel, solo siento que hablando las cosas de forma bonita y bien no llegaria a pasar algo que haga pasarnos un mal rato</p>
+
+      <p>Nunca pense cambiar de opinion, pero esta vez, si te amo debo respetar que te quieres ir, por mas que me duela...</p>
+
+      <p>Si dios me lo permite desde el jueves por la tarde estare en Jala, tan cerca de mi amor, pero tan lejos de mi amor.</p>
+
+      <p>Si te quieres ir, debo respetar eso, pero amo contarte mi dia, necesito contarte como me va en mi vida, porque eres tu, la unica, mi mejor amiga, por eso lamento si te incomode buscandote para hablar, solo extraño mucho a Pin, por lo que si quieres irte debo pedirte que me bloquees, y me borres de todos lados, para aunque quiera no poder decirle a Pin lo que paso en el dia. Solo no me quiero ir para siempre Pin, pero repito, lo hare si tu me lo pides, porque asi de grande es mi amor, si tu lo necesitas te entrego lo que mas quiero y eh querido</p>
+
+      <p>Y si Pin en una de sus tantas preguntas que me hacia en llamada antes de dormir me preguntara "¿Que prefieres, olvidarme, o volver a enamorarnos?, yo sin dudarlo te preguntaria ¿Cual es tu color favorito?"</p>
+
+      <p>Te conozco tanto que si un dia olvidas quien eres, te podria dar clases intensivas de tu vida</p>
+
+      <p>Esta carta demuestra que querer es poder, ya que aunque estemos a cientos de kilometros ncontre la forma de hacerte llegar una pequeña parte de mi corazon transformado en texto.</p>
+
+      <p>Atentamente, Perita</p>
+
+    </div>
+
+    <audio id="musica">
+      <source src="lalaland.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+      const musica = document.getElementById("musica");
+      const pantalla = document.getElementById("tap-to-play");
+
+      const iniciar = () => {
+        musica.play().then(() => {
+          pantalla.style.display = "none";
+        }).catch(() => {
+          pantalla.innerText = "Toca nuevamente para iniciar la música";
+        });
+        document.removeEventListener("click", iniciar);
+        document.removeEventListener("touchstart", iniciar);
+      };
+
+      document.addEventListener("click", iniciar);
+      document.addEventListener("touchstart", iniciar);
+    </script>
+
+  </body>
+</html>

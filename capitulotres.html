@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 3</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column; 
+      align-items: center;  
+    }
+
+    #text-area {
+      max-width: 600px;
+      width: 100%;
+      text-align: left;
+      margin-top: 120px;
+    }
+
+    h1 {
+      margin: 0 0 20px 0;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 2rem;
+      text-align: left;
+    }
+
+    p {
+      margin-top: 16px;
+    }
+
+    #buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+      margin-bottom: 60px;
+    }
+
+    #buttons button {
+      font-style: italic;
+      font-size: 1.25rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      background: linear-gradient(180deg, #fff7f0, #ffeedd);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      width: 180px;
+    }
+
+    #tap-to-play {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-style: italic;
+      z-index: 9999;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      #buttons button {
+        width: 160px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="tap-to-play">Capítulo 3</div>
+
+  <div id="text-area">
+
+    <h1>Universidad</h1>
+
+    <p>
+      Este capítulo se llama "Universidad". Lamentablemente en cada película de amor algo les tiene que pasar a los protagonistas, como en la vida hay obstáculos. Lamentablemente nuestra etapa en el CBTIS tenía una fecha marcada para terminar, ambos lo sabíamos, y recuerdo lo hermoso que fue que nos propusimos disfrutarla al máximo. Algún que otro video, pero muchas, muchas risas. Ambos sabíamos que el tiempo ahí estaba contado, pero nuestra vida juntos no tenía por qué cambiar.
+    </p>
+
+    <p>
+      Las fechas llegaron, la graduación se dio. Fue una semana entera sin sabor para mí. Recuerdo que me llevaron a comer a Tepic, y realmente no me supo. Súper bien todo, pero sabía que el siguiente lunes ya no tendría a todas las personas que me acompañaron durante tres años, y sobre todo no tendría diario a esa personita tan especial que me regaló mi etapa en el CBTIS.  
+      Los exámenes de admisión llegaron, ambos aceptados.
+    </p>
+
+    <p>
+      La separación se dio, un dolor tremendo, pero siempre con la promesa de que volvería por ella pase lo que pase, no la dejaría ahí. Se lo prometí mientras ella lloraba desconsoladamente, haciéndome llorar a mí también. Recuerdo bien besar su frente; siempre ha sido una forma de intentar traerle paz.
+    </p>
+
+    <p>
+      Entonces manos a la obra, no hay vuelta atrás. La presión de una escuela de otro estado, mejor que la que vienes, es grande: temas complejos, compañeros más inteligentes. Pero nada que el esfuerzo no pueda.  
+      Siempre, siempre teniendo a mi motivación por delante: ELLA.
+    </p>
+
+    <p>
+      Había días en los que ambos estábamos bastante ocupados, y únicamente teníamos una hora de la tarde para contarnos bien nuestro día. Obviamente hablábamos por WhatsApp durante el día, pero ambos sabíamos que sería difícil. Llegó un punto en que Pin se desacostumbró un poco a hacer llamadas para dormir, porque literalmente no podíamos. Pero el amor ahí está.
+    </p>
+
+    <p>
+      La distancia fue dolorosa para mí, a un punto en que tuve que esperar al día siguiente de su cumpleaños para verla, para poder ahorrarme 400 pesos de un pasaje. Esa tarde la pasé muy triste, pero emocionado porque mañana podría darle sus obsequios.  
+      La distancia es dura, pero soportaría hasta caminar por vidrios descalzo por cumplir mis sueños con ella.  
+      Porque como dice la canción: “When you know, you know”. “Maybe tomorrow, you’ll know”.  
+      De hecho, esa canción es muy bonita, tanto que en una parte menciona: “The party is December 18”.
+    </p>
+
+  </div>
+
+  <div id="buttons">
+    <button onclick="window.location.href='final.html'">Siguiente</button>
+  </div>
+
+  <audio id="musica">
+    <source src="margaret.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const musica = document.getElementById("musica");
+    const pantalla = document.getElementById("tap-to-play");
+
+    const iniciar = () => {
+      musica.play().then(() => {
+        pantalla.style.display = "none";
+      }).catch(() => {
+        pantalla.innerText = "Toca nuevamente para iniciar la música";
+      });
+      document.removeEventListener("click", iniciar);
+      document.removeEventListener("touchstart", iniciar);
+    };
+
+    document.addEventListener("click", iniciar);
+    document.addEventListener("touchstart", iniciar);
+
+    const buttons = document.querySelectorAll('#buttons button');
+    buttons.forEach(b=>{
+      b.addEventListener('mouseover', ()=> b.style.transform='translateY(-3px)');
+      b.addEventListener('mouseout', ()=> b.style.transform='translateY(0)');
+      b.addEventListener('mousedown', ()=> b.style.boxShadow='0 4px 10px rgba(0,0,0,0.12)');
+      b.addEventListener('mouseup', ()=> b.style.boxShadow='0 6px 18px rgba(0,0,0,0.08)');
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 2</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column; 
+      align-items: center;  
+    }
+
+    #text-area {
+      max-width: 600px;
+      width: 100%;
+      text-align: left;
+      margin-top: 120px;
+    }
+
+    h1 {
+      margin: 0 0 20px 0;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 2rem;
+      text-align: left;
+    }
+
+    p {
+      margin-top: 16px;
+    }
+
+    #buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+      margin-bottom: 60px;
+    }
+
+    #buttons button {
+      font-style: italic;
+      font-size: 1.25rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      background: linear-gradient(180deg, #fff7f0, #ffeedd);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      width: 180px;
+    }
+
+    #tap-to-play {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-style: italic;
+      z-index: 9999;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      #buttons button {
+        width: 160px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="tap-to-play">Capítulo 2</div>
+
+  <div id="text-area">
+
+    <h1>Relación</h1>
+
+    <p>
+      Me sentía en las nubes, todas las canciones de amor cobraban sentido, no solo eran canciones cursis para enamorados, realmente era genial que una canción adaptara exactamente lo que sentía en letras. Entre tantas canciones en mi Spotify, se me cruzó "Brillas" de León Larregui. Juro que mi piel se hacía de gallina al escucharla y simplemente pensar en ella. Así que fue inevitable decir: es su canción, es la de May, es una obra de arte, al igual que ella.
+    </p>
+
+    <p>
+      Pasaban las semanas, meses, algún que otro problema, pero todo se resolvía con facilidad. Muchas más risas, algún que otro video grabado, porque a mi parecer era tanta felicidad que la vida no nos daba tiempo para sacar el celular y grabar o tomar fotos de lo que hacíamos. En esos momentos de locura fue inevitable no identificarme con "Locos", también de León Larregui. Una canción que refleja para mí la locura del amor: risas, bromas, hasta una que otra picada de cola de May jajaja. Que lógicamente yo tenía que devolverle. Igual algunos problemas que finalmente se resolvían hablando, con normalidad.
+    </p>
+
+    <p>
+      "Locos", si me lo preguntas, abarca perfectamente a May y a mí: dos adolescentes enamorados, disfrutando la locura del amor, incluso en los momentos de solo estar sentados, una con la pierna arriba del otro.
+    </p>
+
+    <p>
+      Llegamos a un punto de puro y simple amor, con lo que eso conlleva. Genial. Imagina tener a tu pareja en tu salón y poder levantarte de tu lugar a abrazarla cuando quieras. Simplemente hermoso.  
+      La relación fue evolucionando a un punto en que mis papás tenían que conocer a mi personita. Así que lo hicimos. Los saludó, todo en las fiestas de la Judeo de Jala. Todo perfecto.  
+      Y desde ahí abrió la posibilidad de que May estuviera un poco más en mi casa: saludar un rato a Roco, comer tal vez, y volver a casa.
+    </p>
+
+    <p>
+      El amor es genial. Ningún problema podía con nosotros. No era apego, simplemente sabíamos nuestras diferencias, y que los problemas no eran para nada raros o contundentes. Solo eran diferencias, nada que no se pudiera resolver.
+    </p>
+
+  </div>
+
+  <div id="buttons">
+    <button onclick="window.location.href='capitulotres.html'">Siguiente</button>
+  </div>
+
+  <audio id="musica">
+    <source src="locosaudio.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const musica = document.getElementById("musica");
+    const pantalla = document.getElementById("tap-to-play");
+
+    const iniciar = () => {
+      musica.play().then(() => {
+        pantalla.style.display = "none";
+      }).catch(() => {
+        pantalla.innerText = "Toca nuevamente para iniciar la música";
+      });
+      document.removeEventListener("click", iniciar);
+      document.removeEventListener("touchstart", iniciar);
+    };
+
+    document.addEventListener("click", iniciar);
+    document.addEventListener("touchstart", iniciar);
+
+    const buttons = document.querySelectorAll('#buttons button');
+    buttons.forEach(b=>{
+      b.addEventListener('mouseover', ()=> b.style.transform='translateY(-3px)');
+      b.addEventListener('mouseout', ()=> b.style.transform='translateY(0)');
+      b.addEventListener('mousedown', ()=> b.style.boxShadow='0 4px 10px rgba(0,0,0,0.12)');
+      b.addEventListener('mouseup', ()=> b.style.boxShadow='0 6px 18px rgba(0,0,0,0.08)');
+    });
+  </script>
+
+</body>
+</html>
